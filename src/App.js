@@ -1,11 +1,14 @@
 import React, { useState, createContext } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import store from './redux/store';
 import Header from './components/header/header';
 import Hero from './components/hero/hero';
 import FeaturedCars from './components/featured_cars/featured_cars';
 import Footer from './components/footer/footer';
 import Catalog from './components/catalog/catalog';
 import ItemPage from './components/item_page/item_page';
+import Cart from './components/cart/cart';
 import './App.css';
 
 export const CarsContext = createContext();
@@ -20,26 +23,29 @@ const initialCars = [
 ];
 
 /**
- * Main application component setting up routing and global car context.
+ * Main application component setting up routing, Redux store, and global car context.
  * @returns {JSX.Element} The root application layout.
  */
 function App() {
   const [cars, setCars] = useState(initialCars);
 
   const content = (
-    <CarsContext.Provider value={{ cars, setCars }}>
-      <Router>
-        <div className="App">
-          <Header />
-          <Routes>
-            <Route path="/" element={<><Hero /><FeaturedCars /></>} />
-            <Route path="/catalog" element={<Catalog />} />
-            <Route path="/item/:id" element={<ItemPage />} />
-          </Routes>
-          <Footer />
-        </div>
-      </Router>
-    </CarsContext.Provider>
+    <Provider store={store}>
+      <CarsContext.Provider value={{ cars, setCars }}>
+        <Router>
+          <div className="App">
+            <Header />
+            <Routes>
+              <Route path="/" element={<><Hero /><FeaturedCars /></>} />
+              <Route path="/catalog" element={<Catalog />} />
+              <Route path="/item/:id" element={<ItemPage />} />
+              <Route path="/cart" element={<Cart />} />
+            </Routes>
+            <Footer />
+          </div>
+        </Router>
+      </CarsContext.Provider>
+    </Provider>
   );
 
   return content;

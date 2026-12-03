@@ -1,5 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';  
+import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux'; 
 import './header.css';
 import logoImage from './logo.jpg';
 
@@ -9,6 +10,8 @@ import logoImage from './logo.jpg';
  */
 
 const Header = () => {
+  const cartItems = useSelector((state) => state.cartItems);
+  const totalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const content = (
     <header className="header">
       <div className="logo">
@@ -19,7 +22,7 @@ const Header = () => {
         <ul>
           <li><a href="/">Home</a></li>
           <li><a href="/catalog">Catalog</a></li>
-          <li><a href="/cart">Cart</a></li>
+          <Link to="/cart">Cart ({totalCount})</Link>
         </ul>
       </nav>
     </header>
