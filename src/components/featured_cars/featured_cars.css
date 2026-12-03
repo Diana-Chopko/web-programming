@@ -1,0 +1,32 @@
+.featured-cars {
+  padding: 60px 50px;
+  text-align: center;
+}
+
+.featured-cars h2 {
+  font-size: 36px;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+.car-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.view-more-btn {
+  margin-top: 40px;
+  padding: 12px 30px;
+  background-color: #222;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.view-more-btn:hover {
+  background-color: #444;
+}
